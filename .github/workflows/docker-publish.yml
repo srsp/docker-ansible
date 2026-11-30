@@ -131,7 +131,7 @@ jobs:
           context: .
           platforms: linux/amd64,linux/arm64
           pull: true
-          # type=registry pushes without a redundant push: true; Buildx applies tags and labels.
+          # type=registry pushes without push: true.
           outputs: type=registry,oci-mediatypes=true,compression=zstd,compression-level=19,force-compression=true
           labels: ${{ steps.meta.outputs.labels }}
           tags: ${{ steps.meta.outputs.tags }}
