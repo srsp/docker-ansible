@@ -34,7 +34,7 @@ This image uses Debian 13 (`debian:13-slim`) as base image and installs Ansible 
 versions pinned in `requirements.txt`. The packages go into the system Python (`/usr/local`), not a
 virtual environment, so modules run on the controller find their libraries both with implicit
 localhost and with inventory hosts that set `ansible_connection=local` and use interpreter discovery.
-Published images use OCI `zstd` layer compression (requiring Docker > 22 or containerd > 1.4).
+Published images use OCI `zstd` layer compression (requiring Docker >= 23 or containerd >= 1.5).
 
 Dependabot bumps the pins (`ansible` and `ansible-core` together). The `Dependabot pip auto-merge`
 workflow builds the image, runs `verify-tools` and merges the pull request. It then starts
