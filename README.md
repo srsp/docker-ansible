@@ -30,10 +30,11 @@ docker pull srsp/ansible
 ```
 
 ## Developers
-This image uses the latest Ubuntu LTS release as base image and installs Ansible from PyPI with the
+This image uses Debian 13 (`debian:13-slim`) as base image and installs Ansible from PyPI with the
 versions pinned in `requirements.txt`. The packages go into the system Python (`/usr/local`), not a
 virtual environment, so modules run on the controller find their libraries both with implicit
 localhost and with inventory hosts that set `ansible_connection=local` and use interpreter discovery.
+Published images use OCI `zstd` layer compression (requiring Docker > 22 or containerd > 1.4).
 
 Dependabot bumps the pins (`ansible` and `ansible-core` together). The `Dependabot pip auto-merge`
 workflow builds the image, runs `verify-tools` and merges the pull request. It then starts
@@ -43,9 +44,8 @@ version tags.
 
 Images built on top of this one should install extra Python libraries with
 `pip install --break-system-packages`, not with apt `python3-*` packages. The libraries in
-`/usr/local` take precedence over Ubuntu's, so an apt package can end up running against a newer
-dependency than it supports: Ubuntu's `python3-openssl` fails to import with the `cryptography`
-installed here.
+`/usr/local` take precedence over Debian's, so an apt package can end up running against a newer
+dependency than it supports.
 
 Build the image with:
 ```bash
