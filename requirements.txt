@@ -4,7 +4,7 @@ ansible-core==2.22.1
 ansible-lint==26.11.1
 
 # Libraries that modules and plugins import on the controller.
-hcloud==2.27.0
+hcloud==2.28.0
 jmespath==1.1.0
 paramiko==5.1.0
 pyjwt==2.15.1
